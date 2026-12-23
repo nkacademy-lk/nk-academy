@@ -1,6 +1,10 @@
 /* NK Academy — API Helper, Icons, YouTube/WhatsApp Helpers & Print Certificate Renderer */
 
 window.api = async function (url, options = {}) {
+  const isStaticHost = window.location.hostname.endsWith("github.io") || window.location.protocol === "file:";
+  if (isStaticHost && window.demoApi) {
+    return window.demoApi(url, options);
+  }
   const token = localStorage.getItem("nk_token");
   const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
   if (token) headers["Authorization"] = `Bearer ${token}`;
@@ -164,7 +168,7 @@ window.buildCertificateHTML = function (cert, settings = {}) {
         <span class="cert-corner br"></span>
 
         <div>
-          <img src="/assets/nk-logo-circle.png" alt="NK Academy Logo" class="cert-logo" />
+          <img src="./assets/nk-logo-circle.png" alt="NK Academy Logo" class="cert-logo" />
           <div class="cert-academy">${window.esc(academy)}</div>
           <div class="cert-heading">Certificate of Achievement</div>
           <div class="cert-sub">Officially Approved &amp; Verified</div>

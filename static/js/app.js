@@ -11,7 +11,7 @@ function renderShell(contentHtml = "") {
     <header class="navbar">
       <div class="container navbar-inner">
         <a class="brand" onclick="navigate('public')">
-          <img src="/assets/nk-logo.png" alt="NK Academy Logo" />
+          <img src="./assets/nk-logo.png" alt="NK Academy Logo" />
           <div class="brand-text">
             <span class="brand-name">NK Academy</span>
             <span class="brand-sub">${window.esc(t("brandSub"))}</span>
@@ -68,7 +68,7 @@ window.setLang = function (lang) {
 window.navigate = async function (view, opts = {}) {
   window.currentView = view;
   window.currentOpts = opts;
-  renderShell(`<div class="boot-loader" style="min-height:60vh;"><img src="/assets/nk-logo-circle.png" class="boot-logo" style="width:56px;height:56px;" /><p>Loading...</p></div>`);
+  renderShell(`<div class="boot-loader" style="min-height:60vh;"><img src="./assets/nk-logo-circle.png" class="boot-logo" style="width:56px;height:56px;" /><p>Loading...</p></div>`);
   const root = document.getElementById("view-root");
   try {
     if (view === "student" && window.user) {
@@ -102,7 +102,7 @@ window.openAuthModal = function (mode = "login", preselectCourseId = null) {
   const courses = (window.publicState.overview && window.publicState.overview.courses) || [];
   const html = `
     <div style="text-align:center; margin-bottom:14px;">
-      <img src="/assets/nk-logo-circle.png" alt="NK Academy" style="width:68px;height:68px;margin:0 auto 6px;" />
+      <img src="./assets/nk-logo-circle.png" alt="NK Academy" style="width:68px;height:68px;margin:0 auto 6px;" />
       <div class="text-sm text-muted">${isReg ? "Create your free NK Academy Student LMS account" : "Sign in to access YouTube LMS, quizzes, badges & certificates"}</div>
     </div>
 

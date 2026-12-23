@@ -63,7 +63,7 @@ window.renderPublicHome = async function (container) {
         <div class="hero-showcase">
           <div class="hero-card">
             <div class="hero-logo-wrap">
-              <img src="/assets/nk-logo-circle.png" alt="NK Academy Logo" />
+              <img src="./assets/nk-logo-circle.png" alt="NK Academy Logo" />
             </div>
             <h3>${window.esc(settings.academy_name || "NK Academy")}</h3>
             <p class="sub">${window.esc(isSi ? (settings.tagline_si || "ICT • රොබෝටික්ස් • Google Workspace") : (settings.tagline || "Building Tomorrow's Tech Leaders"))}</p>
@@ -330,7 +330,7 @@ window.renderPublicHome = async function (container) {
         <div class="footer-grid">
           <div>
             <div class="flex items-center gap-3 mb-2">
-              <img src="/assets/nk-logo-circle.png" alt="NK Academy" style="width:48px;height:48px;" />
+              <img src="./assets/nk-logo-circle.png" alt="NK Academy" style="width:48px;height:48px;" />
               <div>
                 <div style="color:#fff; font-weight:800; font-size:1.15rem;">NK Academy</div>
                 <div class="text-xs" style="color:#94a3b8;">ICT • Robotics • Google Workspace</div>
