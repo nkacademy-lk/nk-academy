@@ -690,17 +690,18 @@ async function renderAdminTimetable(main) {
       <div><h1>Class Timetable</h1><p>Updates here reflect immediately on the public website and Student Portal.</p></div>
       <button class="btn btn-primary" onclick="openTimetableModal()">${window.icon("plus", 16)} Add Class Slot</button>
     </div>
-    <div class="table-wrap">
+    <!-- Desktop / Large Tablet Table -->
+    <div class="table-wrap tt-desktop">
       <table>
         <thead><tr><th>Day</th><th>Time</th><th>Class</th><th>Mode</th><th>Venue / Meet Link</th><th>Actions</th></tr></thead>
         <tbody>
           ${timetable.map((r) => `
             <tr>
-              <td class="font-bold">${window.esc(r.day_of_week)}</td>
-              <td>${window.esc(r.start_time)} – ${window.esc(r.end_time)}</td>
+              <td class="font-bold" style="white-space:nowrap;">${window.esc(r.day_of_week)}</td>
+              <td style="white-space:nowrap;">${window.esc(r.start_time)} – ${window.esc(r.end_time)}</td>
               <td><div class="font-bold">${window.esc(r.title)}</div><div class="text-xs text-muted">${window.esc(r.grade_label)} ${r.teacher_note ? `• ${window.esc(r.teacher_note)}` : ""}</div></td>
               <td><span class="tag ${r.mode === "Online" ? "tag-cyan" : "tag-green"}">${window.esc(r.mode)}</span></td>
-              <td class="text-xs">${window.esc(r.location_or_link)}</td>
+              <td class="text-xs" style="word-break:break-word;">${window.esc(r.location_or_link)}</td>
               <td>
                 <div class="flex gap-2">
                   <button class="btn btn-outline btn-sm" onclick="openTimetableModal(${r.id})">${window.icon("edit", 14)}</button>
@@ -711,6 +712,33 @@ async function renderAdminTimetable(main) {
           `).join("")}
         </tbody>
       </table>
+    </div>
+
+    <!-- Mobile / Small Tablet Native Cards -->
+    <div class="tt-mobile">
+      ${timetable.map((r) => {
+        const isOnline = r.mode === "Online";
+        return `
+          <div class="tt-card ${isOnline ? "is-online" : "is-physical"}">
+            <div class="tt-card-top">
+              <div class="tt-card-daytime">
+                <span class="tt-day">${window.esc(r.day_of_week)}</span>
+                <span class="tt-time">${window.icon("clock", 13)} ${window.esc(r.start_time)} – ${window.esc(r.end_time)}</span>
+              </div>
+              <span class="tag ${isOnline ? "tag-cyan" : "tag-green"}">${window.esc(r.mode)}</span>
+            </div>
+            <div class="tt-card-title">${window.esc(r.title)}</div>
+            <div class="tt-card-note">${window.esc(r.grade_label || "All")} ${r.teacher_note ? `• ${window.esc(r.teacher_note)}` : ""}</div>
+            <div class="tt-card-meta">
+              <span class="tt-venue">${window.icon(isOnline ? "video" : "map", 13)} ${window.esc(r.location_or_link || "—")}</span>
+              <div class="flex gap-2">
+                <button class="btn btn-outline btn-sm" onclick="openTimetableModal(${r.id})">${window.icon("edit", 14)} Edit</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteTimetableSlot(${r.id})">${window.icon("trash", 14)}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("")}
     </div>
   `;
 }

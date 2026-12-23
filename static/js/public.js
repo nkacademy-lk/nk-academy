@@ -473,7 +473,8 @@ window.renderTimetableHtml = function (rows, modeFilter = "All") {
   const list = modeFilter === "All" ? rows : rows.filter((r) => r.mode === modeFilter);
   if (!list.length) return `<div class="card empty-state">No classes scheduled for this filter.</div>`;
   return `
-    <div class="table-wrap table-cards-mobile">
+    <!-- Desktop / Large Tablet Table -->
+    <div class="table-wrap tt-desktop">
       <table>
         <thead>
           <tr>
@@ -488,23 +489,50 @@ window.renderTimetableHtml = function (rows, modeFilter = "All") {
         <tbody>
           ${list.map((r) => `
             <tr>
-              <td data-label="Day" class="font-bold" style="color:var(--navy-900);">${window.esc(r.day_of_week)}</td>
-              <td data-label="Time"><span class="flex items-center gap-2">${window.icon("clock", 14)} ${window.esc(r.start_time)} – ${window.esc(r.end_time)}</span></td>
-              <td data-label="Class">
+              <td class="font-bold" style="color:var(--navy-900); white-space:nowrap;">${window.esc(r.day_of_week)}</td>
+              <td style="white-space:nowrap;"><span class="flex items-center gap-2">${window.icon("clock", 14)} ${window.esc(r.start_time)} – ${window.esc(r.end_time)}</span></td>
+              <td>
                 <div class="font-bold">${window.esc(r.title)}</div>
                 ${r.teacher_note ? `<div class="text-xs text-muted">${window.esc(r.teacher_note)}</div>` : ""}
               </td>
-              <td data-label="Grade"><span class="tag tag-navy">${window.esc(r.grade_label || "All")}</span></td>
-              <td data-label="Mode"><span class="tag ${r.mode === "Online" ? "tag-cyan" : "tag-green"}">${window.esc(r.mode)}</span></td>
-              <td data-label="Venue / Link" class="text-sm">
+              <td style="white-space:nowrap;"><span class="tag tag-navy">${window.esc(r.grade_label || "All")}</span></td>
+              <td style="white-space:nowrap;"><span class="tag ${r.mode === "Online" ? "tag-cyan" : "tag-green"}">${window.esc(r.mode)}</span></td>
+              <td class="text-sm">
                 ${r.mode === "Online" && String(r.location_or_link).startsWith("http")
-                  ? `<a href="${window.esc(r.location_or_link)}" target="_blank" rel="noopener" style="color:var(--cyan-600); font-weight:700;">Join Live Link ${window.icon("external", 13)}</a>`
+                  ? `<a href="${window.esc(r.location_or_link)}" target="_blank" rel="noopener" style="color:var(--cyan-600); font-weight:700; white-space:nowrap;">Join Live Link ${window.icon("external", 13)}</a>`
                   : window.esc(r.location_or_link || "—")}
               </td>
             </tr>
           `).join("")}
         </tbody>
       </table>
+    </div>
+
+    <!-- Mobile / Small Tablet Native Cards -->
+    <div class="tt-mobile">
+      ${list.map((r) => {
+        const isOnline = r.mode === "Online";
+        const isUrl = String(r.location_or_link || "").startsWith("http");
+        return `
+          <div class="tt-card ${isOnline ? "is-online" : "is-physical"}">
+            <div class="tt-card-top">
+              <div class="tt-card-daytime">
+                <span class="tt-day">${window.esc(r.day_of_week)}</span>
+                <span class="tt-time">${window.icon("clock", 13)} ${window.esc(r.start_time)} – ${window.esc(r.end_time)}</span>
+              </div>
+              <span class="tag ${isOnline ? "tag-cyan" : "tag-green"}">${window.esc(r.mode)}</span>
+            </div>
+            <div class="tt-card-title">${window.esc(r.title)}</div>
+            ${r.teacher_note ? `<div class="tt-card-note">${window.esc(r.teacher_note)}</div>` : ""}
+            <div class="tt-card-meta">
+              <span class="tag tag-navy">${window.esc(r.grade_label || "All")}</span>
+              ${isOnline && isUrl
+                ? `<a class="tt-join-btn" href="${window.esc(r.location_or_link)}" target="_blank" rel="noopener">${window.icon("video", 14)} Join Live Class</a>`
+                : `<span class="tt-venue">${window.icon("map", 13)} ${window.esc(r.location_or_link || "—")}</span>`}
+            </div>
+          </div>
+        `;
+      }).join("")}
     </div>
   `;
 };
