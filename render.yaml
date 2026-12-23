@@ -1,0 +1,25 @@
+# NK Academy — Render.com Blueprint
+# Push this folder to GitHub, then open https://render.com -> New -> Blueprint
+services:
+  - type: web
+    name: nk-academy
+    runtime: python
+    plan: free
+    buildCommand: "python3 --version"
+    startCommand: "python3 server.py"
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: NK_ADMIN_PASSWORD
+        generateValue: false
+        value: ChangeMeToAStrongPassword!
+      # If you upgrade to Render Starter and attach a Persistent Disk at /var/data,
+      # uncomment the line below (and the disk block) so student data survives redeploys:
+      # - key: NK_DB_PATH
+      #   value: /var/data/nk_academy.db
+    # disk:
+    #   name: nk-academy-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

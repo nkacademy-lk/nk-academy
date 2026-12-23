@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
+nk_academy.db
+nk_academy.db-journal
+nk_academy.db-wal
+*.log
+.DS_Store
+.env

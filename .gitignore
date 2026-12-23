@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+nk_academy.db
+nk_academy.db-journal
+nk_academy.db-wal
+.env
+*.log
+.DS_Store

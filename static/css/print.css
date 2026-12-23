@@ -1,0 +1,47 @@
+/* Print-only stylesheet for NK Academy A4 Landscape Certificates & Badge Sheets */
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #app, #modal-root, #toast-root, .wa-float {
+    display: none !important;
+  }
+
+  #print-root {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .cert-sheet {
+    box-shadow: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 188mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    border: 12px solid #1b1464 !important;
+    background: #fffdf7 !important;
+    page-break-inside: avoid !important;
+  }
+
+  .cert-inner-border {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    border: 2.5px solid #f59e0b !important;
+  }
+}
