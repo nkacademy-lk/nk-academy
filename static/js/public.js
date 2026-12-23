@@ -473,7 +473,7 @@ window.renderTimetableHtml = function (rows, modeFilter = "All") {
   const list = modeFilter === "All" ? rows : rows.filter((r) => r.mode === modeFilter);
   if (!list.length) return `<div class="card empty-state">No classes scheduled for this filter.</div>`;
   return `
-    <div class="table-wrap">
+    <div class="table-wrap table-cards-mobile">
       <table>
         <thead>
           <tr>
@@ -488,15 +488,15 @@ window.renderTimetableHtml = function (rows, modeFilter = "All") {
         <tbody>
           ${list.map((r) => `
             <tr>
-              <td class="font-bold" style="color:var(--navy-900);">${window.esc(r.day_of_week)}</td>
-              <td><span class="flex items-center gap-2">${window.icon("clock", 14)} ${window.esc(r.start_time)} – ${window.esc(r.end_time)}</span></td>
-              <td>
+              <td data-label="Day" class="font-bold" style="color:var(--navy-900);">${window.esc(r.day_of_week)}</td>
+              <td data-label="Time"><span class="flex items-center gap-2">${window.icon("clock", 14)} ${window.esc(r.start_time)} – ${window.esc(r.end_time)}</span></td>
+              <td data-label="Class">
                 <div class="font-bold">${window.esc(r.title)}</div>
                 ${r.teacher_note ? `<div class="text-xs text-muted">${window.esc(r.teacher_note)}</div>` : ""}
               </td>
-              <td><span class="tag tag-navy">${window.esc(r.grade_label || "All")}</span></td>
-              <td><span class="tag ${r.mode === "Online" ? "tag-cyan" : "tag-green"}">${window.esc(r.mode)}</span></td>
-              <td class="text-sm">
+              <td data-label="Grade"><span class="tag tag-navy">${window.esc(r.grade_label || "All")}</span></td>
+              <td data-label="Mode"><span class="tag ${r.mode === "Online" ? "tag-cyan" : "tag-green"}">${window.esc(r.mode)}</span></td>
+              <td data-label="Venue / Link" class="text-sm">
                 ${r.mode === "Online" && String(r.location_or_link).startsWith("http")
                   ? `<a href="${window.esc(r.location_or_link)}" target="_blank" rel="noopener" style="color:var(--cyan-600); font-weight:700;">Join Live Link ${window.icon("external", 13)}</a>`
                   : window.esc(r.location_or_link || "—")}

@@ -32,19 +32,21 @@ function renderShell(contentHtml = "") {
             <button class="lang-btn ${window.currentLang === "si" ? "active" : ""}" onclick="setLang('si')">සිං</button>
           </div>
           ${u ? `
-            <button class="btn ${u.role === "admin" ? "btn-gold" : "btn-cyan"} btn-sm btn-pill" onclick="navigate('${u.role === "admin" ? "admin" : "student"}')">
+            <button class="btn ${u.role === "admin" ? "btn-gold" : "btn-cyan"} btn-sm btn-pill nav-cta-btn" onclick="navigate('${u.role === "admin" ? "admin" : "student"}')">
               ${window.icon(u.role === "admin" ? "settings" : "video", 15)}
-              ${u.role === "admin" ? window.esc(t("navAdmin")) : window.esc(t("navDashboard"))}
+              <span class="nav-cta-label">${u.role === "admin" ? window.esc(t("navAdmin")) : window.esc(t("navDashboard"))}</span>
             </button>
-            <button class="btn btn-outline btn-sm btn-pill" onclick="logout()" title="${window.esc(t("navLogout"))}">
+            <button class="btn btn-outline btn-sm btn-pill nav-logout-btn" onclick="logout()" title="${window.esc(t("navLogout"))}" aria-label="${window.esc(t("navLogout"))}">
               ${window.icon("logout", 15)}
             </button>
           ` : `
-            <button class="btn btn-primary btn-sm btn-pill" onclick="openAuthModal('login')">
-              ${window.icon("user", 15)} ${window.esc(t("navLogin"))}
+            <button class="btn btn-primary btn-sm btn-pill nav-cta-btn" onclick="openAuthModal('login')">
+              ${window.icon("user", 15)}
+              <span class="hide-sm">${window.esc(t("navLogin"))}</span>
+              <span class="show-sm">${window.currentLang === "si" ? "පිවිසෙන්න" : "Login"}</span>
             </button>
           `}
-          <button class="mobile-menu-btn" onclick="document.getElementById('main-nav-links').classList.toggle('open')" aria-label="Menu">
+          <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Menu">
             ${window.icon("menu", 20)}
           </button>
         </div>
@@ -53,6 +55,11 @@ function renderShell(contentHtml = "") {
     <div id="view-root">${contentHtml}</div>
   `;
 }
+
+window.toggleMobileNav = function () {
+  const n = document.getElementById("main-nav-links");
+  if (n) n.classList.toggle("open");
+};
 
 window.closeMobileNav = function () {
   const n = document.getElementById("main-nav-links");
